@@ -1,0 +1,58 @@
+Category,Tier,Platform,Mentions,Total_Responses,Percentage
+Groceries,Tier-1,Blinkit,61,97,62.89
+Groceries,Tier-1,BigBasket Now,19,97,19.59
+Groceries,Tier-1,Flipkart minutes,6,97,6.19
+Groceries,Tier-1,Swiggy Instamart,32,97,32.99
+Groceries,Tier-1,Zepto,22,97,22.68
+Groceries,Tier-2,Swiggy Instamart,6,25,24.0
+Groceries,Tier-2,Blinkit,18,25,72.0
+Groceries,Tier-2,Zepto,6,25,24.0
+Groceries,Tier-2,BigBasket Now,4,25,16.0
+Packaged Food,Tier-1,Swiggy Instamart,47,99,47.47
+Packaged Food,Tier-1,Blinkit,58,99,58.59
+Packaged Food,Tier-1,Flipkart minutes,9,99,9.09
+Packaged Food,Tier-1,BigBasket Now,8,99,8.08
+Packaged Food,Tier-1,Zepto,24,99,24.24
+Packaged Food,Tier-2,Swiggy Instamart,8,26,30.77
+Packaged Food,Tier-2,Blinkit,19,26,73.08
+Packaged Food,Tier-2,Zepto,7,26,26.92
+Packaged Food,Tier-2,BigBasket Now,1,26,3.85
+Packaged Food,Tier-2,Flipkart minutes,1,26,3.85
+Personal Care,Tier-1,Blinkit,63,92,68.48
+Personal Care,Tier-1,Swiggy Instamart,35,92,38.04
+Personal Care,Tier-1,Zepto,17,92,18.48
+Personal Care,Tier-1,Flipkart minutes,4,92,4.35
+Personal Care,Tier-1,BigBasket Now,3,92,3.26
+Personal Care,Tier-2,Swiggy Instamart,3,23,13.04
+Personal Care,Tier-2,Blinkit,19,23,82.61
+Personal Care,Tier-2,Zepto,7,23,30.43
+Personal Care,Tier-2,BigBasket Now,1,23,4.35
+Personal Care,Tier-2,Flipkart minutes,1,23,4.35
+Home/Kitchen,Tier-1,Blinkit,52,87,59.77
+Home/Kitchen,Tier-1,Flipkart minutes,11,87,12.64
+Home/Kitchen,Tier-1,Swiggy Instamart,33,87,37.93
+Home/Kitchen,Tier-1,BigBasket Now,6,87,6.9
+Home/Kitchen,Tier-1,Zepto,16,87,18.39
+Home/Kitchen,Tier-2,Blinkit,17,24,70.83
+Home/Kitchen,Tier-2,Swiggy Instamart,4,24,16.67
+Home/Kitchen,Tier-2,Zepto,7,24,29.17
+Home/Kitchen,Tier-2,BigBasket Now,3,24,12.5
+Electronics,Tier-1,Blinkit,45,70,64.29
+Electronics,Tier-1,Swiggy Instamart,19,70,27.14
+Electronics,Tier-1,Zepto,14,70,20.0
+Electronics,Tier-1,BigBasket Now,4,70,5.71
+Electronics,Tier-1,Flipkart minutes,6,70,8.57
+Electronics,Tier-2,Blinkit,15,22,68.18
+Electronics,Tier-2,Swiggy Instamart,5,22,22.73
+Electronics,Tier-2,Zepto,6,22,27.27
+Electronics,Tier-2,Flipkart minutes,3,22,13.64
+Medicines,Tier-1,Blinkit,38,62,61.29
+Medicines,Tier-1,Swiggy Instamart,27,62,43.55
+Medicines,Tier-1,Zepto,10,62,16.13
+Medicines,Tier-1,Flipkart minutes,5,62,8.06
+Medicines,Tier-1,BigBasket Now,3,62,4.84
+Medicines,Tier-2,Blinkit,13,18,72.22
+Medicines,Tier-2,Swiggy Instamart,5,18,27.78
+Medicines,Tier-2,Zepto,6,18,33.33
+Medicines,Tier-2,BigBasket Now,1,18,5.56
+Medicines,Tier-2,Flipkart minutes,1,18,5.56

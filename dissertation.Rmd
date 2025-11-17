@@ -1,0 +1,258 @@
+---
+title: "R Notebook"
+output: html_notebook
+---
+
+This is an [R Markdown](http://rmarkdown.rstudio.com) Notebook. When you execute code within the notebook, the results appear beneath the code. 
+
+Try executing this chunk by clicking the *Run* button within the chunk or by placing your cursor inside it and pressing *Cmd+Shift+Enter*. 
+
+```{r}
+install.packages(c("readxl", "dplyr", "janitor"))
+library(readxl)
+library(dplyr)
+library(janitor)
+
+```
+```{r}
+raw <- read_excel("/Users/namyaa/Downloads/responses.xlsx")
+nrow(raw)
+names(raw)
+
+
+```
+```{r}
+df <- raw %>% dplyr::rename(
+  age = `What is your age group?`,
+  gender = `What is your gender?`,
+  occupation = `Occupation`,
+  city_tier = `Which city category do you live in?`
+)
+```
+```{r}
+names(df)
+
+```
+```{r}
+df %>% tabyl(city_tier) %>% adorn_pct_formatting()
+df %>% tabyl(gender) %>% adorn_pct_formatting()
+df %>% tabyl(age) %>% adorn_pct_formatting()
+df %>% tabyl(occupation) %>% adorn_pct_formatting()
+
+```
+```{r}
+df <- df %>% rename(
+  usage_freq = `How frequently do you use quick commerce services?`,
+  aov = `Average order value per transaction (₹)`,
+  main_reason = `Main reason for using quick commerce`,
+  top_category = `What category of products do you order most frequently via quick commerce?`
+)
+
+```
+```{r}
+# usage frequency
+df %>% 
+  tabyl(usage_freq) %>% 
+  adorn_pct_formatting()
+```
+```{r}
+#average order value
+df %>% 
+  tabyl(aov) %>% 
+  adorn_pct_formatting()
+
+```
+```{r}
+#top categories ordered
+library(tidyr)
+library(stringr)
+
+df %>% 
+  separate_rows(top_category, sep = ",") %>% 
+  mutate(top_category = str_trim(top_category)) %>% 
+  tabyl(top_category) %>% 
+  arrange(desc(n)) %>% 
+  adorn_pct_formatting()
+
+```
+```{r}
+#main reason to use
+df %>% 
+  tabyl(main_reason) %>% 
+  arrange(desc(n)) %>% 
+  adorn_pct_formatting()
+
+```
+```{r}
+library(janitor)
+library(dplyr)
+
+df_clean <- df %>% 
+  janitor::clean_names()   # converts ALL names to safe snake_case automatically
+
+names(df_clean)
+```
+
+```{r}
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(janitor)
+
+analyze_category <- function(column_name) {
+  df %>% 
+    separate_rows({{ column_name }}, sep = ",") %>% 
+    mutate(platform = str_trim({{ column_name }})) %>% 
+    filter(platform != "") %>% 
+    tabyl(platform) %>% 
+    arrange(desc(n)) %>% 
+    adorn_pct_formatting()
+}
+
+```
+```{r}
+# Count how many respondents mentioned each platform anywhere
+overall_platform_counts <- df %>% 
+  select(pref_grocery, pref_packaged, pref_personal, pref_home, pref_elec, pref_meds) %>%
+  pivot_longer(everything(), names_to="category", values_to="platforms") %>%
+  separate_rows(platforms, sep=",") %>%
+  mutate(platform = str_trim(platforms)) %>%
+  filter(platform != "" & !is.na(platform)) %>%
+  count(platform, name="total_users")
+
+overall_platform_counts
+
+
+```
+```{r}
+category_cols <- c(
+  "pref_grocery",
+  "pref_packaged",
+  "pref_personal",
+  "pref_home",
+  "pref_elec",
+  "pref_meds"
+)
+
+```
+```{r}
+prefs_long <- df_clean %>%
+  select(all_of(category_cols)) %>%
+  pivot_longer(
+    cols = everything(),
+    names_to = "category",
+    values_to = "platforms"
+  ) %>%
+  separate_rows(platforms, sep = ",") %>%
+  mutate(platform = str_trim(platforms)) %>%
+  filter(!is.na(platform), platform != "")
+
+```
+```{r}
+head(prefs_long)
+
+```
+```{r}
+pref_counts <- prefs_long %>%
+  count(category, platform, name = "n") %>%
+  arrange(category, desc(n))
+
+pref_counts
+
+```
+```{r}
+pref_share <- pref_counts %>%
+  group_by(category) %>%
+  mutate(
+    share = round(100 * n / sum(n), 1)
+  ) %>%
+  ungroup()
+
+pref_share
+
+```
+```{r}
+pref_wide <- pref_share %>%
+  select(category, platform, share) %>%
+  pivot_wider(
+    names_from = platform,
+    values_from = share
+  )
+
+pref_wide
+
+```
+```{r}
+library(ggplot2)
+
+ggplot(pref_share, aes(x = platform, y = category, fill = share)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = share), color = "black", size = 4) +
+  scale_fill_gradient(low = "#e0efff", high = "#08306b") +
+  labs(
+    title = "Platform Preference by Product Category",
+    x = "Platform",
+    y = "Category",
+    fill = "Share (%)"
+  ) +
+  theme_minimal(base_size = 13)
+
+```
+  
+```{r}
+library(dplyr)
+library(tidyr)
+library(stringr)
+
+# preference columns
+pref_cols <- c("pref_grocery", "pref_packaged", "pref_personal",
+               "pref_home", "pref_elec", "pref_meds")
+
+# Tier-wise long format
+prefs_tier_long <- df_clean %>%
+  select(city_tier, all_of(pref_cols)) %>%
+  pivot_longer(cols = all_of(pref_cols),
+               names_to = "category",
+               values_to = "platforms") %>%
+  separate_rows(platforms, sep = ",") %>%
+  mutate(platform = str_trim(platforms)) %>%
+  filter(platform != "" & !is.na(platform))
+
+# Count mentions per tier
+tier_pref_counts <- prefs_tier_long %>%
+  count(city_tier, platform, name = "mentions") %>%
+  arrange(city_tier, desc(mentions))
+
+tier_pref_counts
+
+
+```
+```{r}
+tier_mention_share <- tier_pref_counts %>%
+  group_by(city_tier) %>%
+  mutate(share = round(100 * mentions / sum(mentions), 1)) %>%
+  ungroup() %>%
+  arrange(city_tier, desc(share))
+
+tier_mention_share
+
+
+```
+```{r}
+# create contingency table
+tier_platform_table <- prefs_tier_long %>%
+  count(city_tier, platform) %>%
+  pivot_wider(names_from = platform, values_from = n, values_fill = 0)
+
+tier_platform_matrix <- as.matrix(tier_platform_table[ , -1])
+
+chisq.test(tier_platform_matrix)
+
+```
+  
+Add a new chunk by clicking the *Insert Chunk* button on the toolbar or by pressing *Cmd+Option+I*.
+
+When you save the notebook, an HTML file containing the code and output will be saved alongside it (click the *Preview* button or press *Cmd+Shift+K* to preview the HTML file). 
+
+The preview shows you a rendered HTML copy of the contents of the editor. Consequently, unlike *Knit*, *Preview* does not run any R code chunks. Instead, the output of the chunk when it was last run in the editor is displayed.
+

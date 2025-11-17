@@ -1,0 +1,19 @@
+Platform,Benefit,Mean_Score,Median_Score,Response_Count,Positive_Pct,Strongly_Agree_Pct,Agree_Pct
+Blinkit,On-time delivery,4.04,4.0,118,83.05,37.29,45.76
+Blinkit,Product quality,3.86,4.0,118,75.42,24.58,50.85
+Blinkit,Prices & discounts,3.19,3.0,118,38.14,11.86,26.27
+Blinkit,Refund reliability,3.5,4.0,113,53.98,21.24,32.74
+Blinkit,Trustworthiness,3.99,4.0,118,78.81,32.2,46.61
+Blinkit,Overall satisfaction,4.06,4.0,116,81.9,32.76,49.14
+Swiggy Instamart,On-time delivery,3.65,4.0,91,61.54,21.98,39.56
+Swiggy Instamart,Product quality,3.73,4.0,90,68.89,16.67,52.22
+Swiggy Instamart,Prices & discounts,3.69,4.0,90,58.89,22.22,36.67
+Swiggy Instamart,Refund reliability,3.53,4.0,87,54.02,16.09,37.93
+Swiggy Instamart,Trustworthiness,3.83,4.0,89,68.54,22.47,46.07
+Swiggy Instamart,Overall satisfaction,3.79,4.0,89,67.42,20.22,47.19
+Zepto,On-time delivery,3.71,4.0,86,66.28,30.23,36.05
+Zepto,Product quality,3.51,4.0,84,57.14,16.67,40.48
+Zepto,Prices & discounts,3.58,4.0,85,56.47,27.06,29.41
+Zepto,Refund reliability,3.43,4.0,81,51.85,14.81,37.04
+Zepto,Trustworthiness,3.53,4.0,83,60.24,18.07,42.17
+Zepto,Overall satisfaction,3.71,4.0,84,67.86,21.43,46.43
